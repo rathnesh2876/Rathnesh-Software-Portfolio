@@ -1,0 +1,68 @@
+/* ===== 1. Drafting-table grid behind the whole site ===== */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(#e8d2b50d 1px, transparent 1px),
+                    linear-gradient(90deg, #e8d2b50d 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* ===== 2. Floating project sheets ===== */
+.desk { position: fixed; inset: 0; z-index: -1; overflow: hidden; perspective: 1100px; pointer-events: none; }
+.sheet {
+  position: absolute; width: clamp(150px, 19vw, 290px); padding: 10px 10px 14px;
+  left: var(--x); top: var(--y); opacity: .2;
+  background: #f4ead9; color: #230302; border-radius: 4px; box-shadow: 0 30px 50px #000a;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) rotateX(12deg) rotateY(var(--ry)) rotate(var(--r));
+  transition: transform .5s ease-out, opacity .8s;
+}
+.sheet img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.sheet figcaption { margin-top: 8px; font-weight: 600; font-size: .85rem; line-height: 1.3; }
+.sheet small { display: block; font-weight: 400; border-bottom: 1px dashed #59090766; padding-bottom: 6px; }
+
+/* position of each sheet: left, top, rotation, 3D angle */
+.sheet:nth-child(1) { --x: -3%; --y: 12%; --r: -9deg; --ry: 22deg; }
+.sheet:nth-child(2) { --x: 80%; --y: 8%;  --r: 8deg;  --ry: -22deg; }
+.sheet:nth-child(3) { --x: 2%;  --y: 66%; --r: 7deg;  --ry: 18deg; }
+.sheet:nth-child(4) { --x: 82%; --y: 62%; --r: -7deg; --ry: -18deg; }
+.sheet:nth-child(5) { --x: 36%; --y: -6%; --r: 4deg;  --ry: 8deg; }
+.sheet:nth-child(6) { --x: 44%; --y: 76%; --r: -5deg; --ry: -8deg; }
+.sheet:nth-child(7) { --x: 20%; --y: 36%; --r: 6deg;  --ry: 14deg; }
+.sheet:nth-child(8) { --x: 63%; --y: 34%; --r: -6deg; --ry: -14deg; }
+.sheet:nth-child(n+7) { display: none; }   /* only in the opening scene */
+
+/* ===== 3. Opening scene: all project sheets burst out from the centre ===== */
+.intro .desk { z-index: 20; background: #230302; pointer-events: auto; cursor: pointer; }
+.intro .sheet {
+  display: block; opacity: 1; width: clamp(140px, 24vw, 340px);
+  left: var(--l); top: var(--t);
+  animation: burst 1.8s both cubic-bezier(.22, 1, .36, 1);
+}
+.intro .sheet:nth-child(1) { --l: 3vw;  --t: 6vh; }
+.intro .sheet:nth-child(2) { --l: 37vw; --t: 2vh;  animation-delay: .09s; }
+.intro .sheet:nth-child(3) { --l: 71vw; --t: 8vh;  animation-delay: .18s; }
+.intro .sheet:nth-child(4) { --l: 8vw;  --t: 38vh; animation-delay: .27s; }
+.intro .sheet:nth-child(5) { --l: 67vw; --t: 40vh; animation-delay: .36s; }
+.intro .sheet:nth-child(6) { --l: 2vw;  --t: 70vh; animation-delay: .45s; }
+.intro .sheet:nth-child(7) { --l: 36vw; --t: 66vh; animation-delay: .54s; }
+.intro .sheet:nth-child(8) { --l: 70vw; --t: 72vh; animation-delay: .63s; }
+.intro .sheet:nth-child(2n) { z-index: 1; }
+/* uses translate and scale (not left/top), so the browser can animate it smoothly */
+@keyframes burst {
+  from { translate: calc(38vw - var(--l)) calc(36vh - var(--t)); scale: .2; rotate: 90deg; opacity: 0; }
+}
+
+/* soft fade between the opening scene and the home page */
+.desk { transition: opacity .9s ease-in-out; }
+.desk.leaving { opacity: 0; }
+
+/* ===== 4. Home page: 3D photo frame and project cards ===== */
+.stage::before {
+  content: ""; position: absolute; inset: -18px 18px 18px -18px;
+  border: 1px solid #e8d2b588; border-radius: 999px 999px 24px 24px;
+  transform: translateZ(-50px);
+}
+.portrait { position: relative; aspect-ratio: 1024 / 1405; object-fit: cover; }
+.work { display: block; text-decoration: none; font-weight: 400; }
+.work img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; margin-bottom: 1rem; }
+
+@media (max-width: 720px) { .sheet { opacity: .12; } }
